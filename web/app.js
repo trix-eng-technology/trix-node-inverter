@@ -10,6 +10,7 @@ const kw = (w) => (Math.abs(w) >= 1000 ? `${num(w / 1000, 2)}<small>kW</small>` 
 
 let auth = {};
 let page = null; // { stop() } of the current view
+let loadedFw = null; // firmware this copy of the UI came with
 
 // ---------------------------------------------------------------- api
 
@@ -62,6 +63,15 @@ function setLink(ok, text) {
 
 async function refreshAuth() {
   auth = await fetch("/api/auth", { credentials: "same-origin" }).then((r) => r.json()).catch(() => ({}));
+  // A tab left open across a firmware update keeps running the old script, because moving
+  // between pages only changes the hash. Load the new UI as soon as the version changes.
+  if (auth.fw) {
+    if (loadedFw && auth.fw !== loadedFw) {
+      location.reload();
+      return auth;
+    }
+    loadedFw = auth.fw;
+  }
   $("#brand-name").textContent = auth.device || "TRIX Node Inverter";
   $("#brand-sub").textContent = auth.fw ? `firmware ${auth.fw}` : "";
   $("#nav").hidden = !auth.authed;
@@ -824,3 +834,10 @@ $("#logout").onclick = async () => {
 };
 window.addEventListener("hashchange", route);
 refreshAuth().then(route);
+// Notices a firmware update (and a reboot that ended the session) while the tab stays open.
+setInterval(async () => {
+  if (document.hidden) return;
+  const was = auth.authed;
+  await refreshAuth();
+  if (was && !auth.authed) route();
+}, 20000);

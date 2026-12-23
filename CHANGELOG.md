@@ -4,6 +4,11 @@ All notable changes to the TRIX Node Inverter (TN-INV) firmware are listed here.
 Releases up to 3.0.3 were published under the name TRIX Deye Gateway.
 Versions follow [Semantic Versioning](https://semver.org).
 
+## [3.1.1] - Unreleased
+
+### Fixed
+- A browser tab left open during a firmware update kept showing the old web page until it was reloaded by hand. The page now reloads itself when the firmware version changes, and shows the sign-in form when a reboot has ended the session.
+
 ## [3.1.0] - Unreleased
 
 ### Added
