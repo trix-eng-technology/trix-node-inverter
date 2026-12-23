@@ -81,7 +81,7 @@ def main():
             "0xe000", BOOT_APP0, "0x10000", build / "firmware.bin")
         ota.write_bytes((build / "firmware.bin").read_bytes())
         manifest = {
-            "name": f"TRIX Deye Gateway ({fw_type})",
+            "name": f"TRIX Node Inverter ({fw_type})",
             "version": version,
             "new_install_prompt_erase": True,
             "builds": [{"chipFamily": family, "parts": [{"path": factory.name, "offset": 0}]}],

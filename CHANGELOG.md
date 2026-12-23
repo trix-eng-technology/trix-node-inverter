@@ -6,6 +6,9 @@ Versions follow [Semantic Versioning](https://semver.org).
 
 ## [3.1.1] - Unreleased
 
+### Changed
+- New house picture on the Dashboard, drawn by TRIX (`scripts/draw_house.py`). The file is 20 KB instead of 90 KB.
+
 ### Fixed
 - A browser tab left open during a firmware update kept showing the old web page until it was reloaded by hand. The page now reloads itself when the firmware version changes, and shows the sign-in form when a reboot has ended the session.
 
