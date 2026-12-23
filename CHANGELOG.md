@@ -4,18 +4,23 @@ All notable changes to the TRIX Node Inverter (TN-INV) firmware are listed here.
 Releases up to 3.0.3 were published under the name TRIX Deye Gateway.
 Versions follow [Semantic Versioning](https://semver.org).
 
-## [3.1.2] - Unreleased
+## [3.1.3] - 2026-12-23
+
+### Changed
+- The original house picture is back on the Dashboard. It was made by the project owner, so it may be published; the drawn replacement from 3.1.2 is removed.
+
+## [3.1.2] - 2026-12-23
 
 ### Changed
 - New house picture on the Dashboard, drawn by TRIX (`scripts/draw_house.py`). The file is 20 KB instead of 90 KB.
 - The browser flasher manifest uses the product name TRIX Node Inverter.
 
-## [3.1.1] - Unreleased
+## [3.1.1] - 2026-12-23
 
 ### Fixed
 - A browser tab left open during a firmware update kept showing the old web page until it was reloaded by hand. The page now reloads itself when the firmware version changes, and shows the sign-in form when a reboot has ended the session.
 
-## [3.1.0] - Unreleased
+## [3.1.0] - 2026-12-23
 
 ### Added
 - Source code published under the Apache License 2.0.

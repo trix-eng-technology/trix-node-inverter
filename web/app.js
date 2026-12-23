@@ -249,8 +249,8 @@ function viewSignIn(view) {
 // ---------------------------------------------------------------- dashboard
 
 // Power flow hero, ported from the SolarMonitor app (lib/widgets/hero_house.dart,
-// design v10): the house picture with glowing dots running along its
-// wires. The picture is drawn by scripts/draw_house.py, whose wires follow HERO_PATHS. Coordinates are in the 400x620 space of the mockup; everything else
+// design v10): the house picture with glowing dots running along its real
+// wires. Coordinates are in the 400x620 space of the mockup; everything else
 // scales with the card width (1 unit = 0.25cqw). Text only, no pictograms.
 const HERO_PATHS = {
   pv: [[154, 212], [181, 259], [177, 288], [185, 301], [214, 329], [224, 337]],
