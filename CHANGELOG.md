@@ -8,7 +8,7 @@ Versions follow [Semantic Versioning](https://semver.org).
 
 ### Added
 - Source code published under the Apache License 2.0.
-- Remote control from TRIX: commands `inv_get` and `inv_set`. Off by default; turn on "Remote control from TRIX" on the node's Settings page with the admin password. Only selling on/off, export limit mode, energy priority, grid charging, battery shutdown SOC, charge and discharge current, and the time-of-use program can be changed. Every value is checked before anything is written, and each write is read back and logged.
+- Remote control from TRIX: commands `inv_get` and `inv_set`. Off by default; turn on "Remote control from TRIX" in the General card of the node's System page with the admin password. Only selling on/off, export limit mode, energy priority, grid charging, battery shutdown SOC, charge and discharge current, and the time-of-use program can be changed. Every value is checked before anything is written, and each write is read back and logged.
 
 ### Changed
 - TrixNode is fetched from GitHub; `local.ini` can point the build at a local copy.

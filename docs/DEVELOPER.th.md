@@ -137,7 +137,7 @@ build output อยู่ที่ `~/.pio-ws/deye-gateway` (ตั้งใน 
 
 ### ควบคุมจาก TRIX (ตั้งแต่ 3.1.0)
 
-- ปิดอยู่เป็นค่าเริ่มต้น เปิดที่หน้า Settings ในเครื่อง ช่อง "Remote control from TRIX" ต้องปลด admin ก่อน
+- ปิดอยู่เป็นค่าเริ่มต้น เปิดที่หน้า System การ์ด General ในเครื่อง ช่อง "Remote control from TRIX" ต้องปลด admin ก่อน
 - `inv_set` เขียนได้เฉพาะ `solar_sell_enable`, `limit_control`, `energy_mode`, `min_soc_shutdown`, `max_charge_current`, `max_discharge_current`, `grid_charge_enable` และตาราง TOU (`slots` แต่ละช่องเป็น `[เวลา HHMM, กำลัง W, แรงดันแบต V]` หรือ `null` = ไม่แก้)
 - ค่าที่**ไม่เปิดให้แก้จากระยะไกล**: `max_export_power_w` (พิกัดขายไฟ ตั้งในเครื่องให้ตรงกับที่การไฟฟ้าอนุมัติ), PF/Q และค่าป้องกันกริดทุกตัว
 - ตรวจทุกค่าก่อนเขียน ถ้ามีค่าใดไม่ผ่านจะไม่เขียนอะไรเลย เขียนแล้วอ่านกลับทุกค่า หยุดที่ค่าแรกที่ไม่ผ่านและบอกใน `key`
