@@ -4,7 +4,7 @@ Official firmware releases for the **TRIX Node Inverter**, model **TN-INV**, the
 
 The node connects to a Deye hybrid inverter over RS485 (Modbus RTU) and reports live data to the [TRIX monitoring platform](https://trix.technology) over encrypted MQTT. Firmware updates are delivered automatically through TRIX.
 
-This repository publishes signed, ready-to-install firmware and its documentation. Source code is not published. Download files from [Releases](../../releases).
+This repository holds the firmware source code under the Apache License 2.0, and signed, ready-to-install images in [Releases](../../releases). Developer notes (Thai): [docs/DEVELOPER.th.md](docs/DEVELOPER.th.md).
 
 ## Overview
 
@@ -29,6 +29,7 @@ Other members of the TRIX Node family (climate, weather, metering and control) a
 - Automatic, signed firmware updates through TRIX
 - Built-in local web page: dashboard, power flow, energy history, inverter settings behind an admin unlock, audit log
 - Optional local MQTT output for Home Assistant (auto-discovery)
+- Remote control from the TRIX dashboard (3.1.0 and later, off by default): selling on/off, export limit mode, energy priority, grid charging, battery limits and the time-of-use program. The export power cap, power factor and grid protection settings can only be changed on the node itself
 
 ## Hardware
 
@@ -98,6 +99,20 @@ The setup page stays open for 10 minutes. If the node cannot join WiFi within 5 
 
 Open `http://<node IP>/` from the same network. The first visit asks for a web password. Writing inverter settings, restoring a backup and uploading firmware also require a separate admin password.
 
+## Build from source
+
+Requires [PlatformIO](https://platformio.org/). The TrixNode library is fetched from [trix-eng-technology/trix-node](https://github.com/trix-eng-technology/trix-node).
+
+```
+pio test -e native      # host tests
+pio run                 # ESP32-S3 (TRIX Node board)
+pio run -e esp32        # plain ESP32 WROOM-32, 4 MB
+pio run -e heltec_v2    # Heltec WiFi LoRa 32 V2
+pio run -t upload       # flash over USB
+```
+
+A build without `include/trix_ota_pubkey.h` runs normally with over-the-air updates turned off. Images you build yourself are not signed by TRIX, so installed nodes will not take them as updates from TRIX.
+
 ## Updates
 
 Installed nodes check TRIX for updates after boot and every 6 hours, and on request from TRIX. An update is installed only if it is signed by TRIX, matches the device type and is newer than the running version. See [CHANGELOG](CHANGELOG.md) for release history.
@@ -118,7 +133,7 @@ Writing settings to an inverter changes how an electrical installation operates.
 
 ## License and trademarks
 
-The firmware is proprietary and licensed for use on TRIX Node hardware only. See [LICENSE](LICENSE).
+Source code and firmware are licensed under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). The TRIX name and logo are trademarks of Trix Engineering and Technology Co., Ltd. and are not licensed for use by forks.
 
 Deye is a trademark of its respective owner. TRIX is not affiliated with or endorsed by Deye.
 

@@ -1,0 +1,14 @@
+# 8 MB flash: ESP32-S3 boards and the Heltec WiFi LoRa 32 V2 (16 MB is fine,
+# the rest stays unused).
+# Two 3 MB app slots for signed OTA, 80 KB NVS for config + energy history,
+# LittleFS for the audit log only (the web UI is inside the firmware).
+# otadata must stay at 0xe000 and app0 at 0x10000: the Arduino build writes
+# boot_app0.bin and firmware.bin there whatever this table says, so the big
+# NVS lives at the end instead of at 0x9000 (0x9000-0xe000 stays unused).
+# Name,    Type, SubType,  Offset,   Size
+otadata,   data, ota,      0xe000,   0x2000
+app0,      app,  ota_0,    0x10000,  0x300000
+app1,      app,  ota_1,    0x310000, 0x300000
+littlefs,  data, spiffs,   0x610000, 0x1cc000
+nvs,       data, nvs,      0x7dc000, 0x14000
+coredump,  data, coredump, 0x7f0000, 0x10000
